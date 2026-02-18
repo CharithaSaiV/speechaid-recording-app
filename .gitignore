@@ -132,6 +132,7 @@ coverage.xml
 *.ogg
 *.flac
 *.aac
+*.m4a
 
 # Temporary files
 tmp/
@@ -166,3 +167,37 @@ temp/
 # System files
 *.pid
 *.lock
+
+# Backend specific - Large model files and datasets
+Record_BE/extra_files/
+Record_BE/venv/
+Record_BE/__pycache__/
+Record_BE/Phrases/
+Record_BE/*.xlsx
+Record_BE/WER_Report_*
+Record_BE/delete_s3_files.py
+Record_BE/generate_wer.py
+Record_BE/local_metadata/
+
+# AI/ML model files (very large)
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.trt
+*.engine
+
+# TTS and speech model files
+vocos/
+speakers/
+metadata.json
+vocab.txt
+model_repo_*
+runtime/
+third_party/
+
+# Docker and deployment
+docker-compose.yml
+Dockerfile*

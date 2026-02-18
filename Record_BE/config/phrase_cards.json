@@ -1,0 +1,672 @@
+[
+  {
+    "id": "set1",
+    "name": "Session 1",
+    "phrases": [
+      {
+        "phrases_id": "1",
+        "phrases_name": "How are you today?"
+      },
+      {
+        "phrases_id": "2",
+        "phrases_name": "Good morning!"
+      },
+      {
+        "phrases_id": "3",
+        "phrases_name": "Thank you for your help."
+      },
+      {
+        "phrases_id": "4",
+        "phrases_name": "Please let me know if you need anything."
+      },
+      {
+        "phrases_id": "5",
+        "phrases_name": "I hope you have a wonderful evening."
+      },
+      {
+        "phrases_id": "6",
+        "phrases_name": "It was nice meeting you today."
+      },
+      {
+        "phrases_id": "7",
+        "phrases_name": "Have a safe trip."
+      },
+      {
+        "phrases_id": "8",
+        "phrases_name": "See you soon."
+      },
+      {
+        "phrases_id": "9",
+        "phrases_name": "Take care of yourself."
+      },
+      {
+        "phrases_id": "10",
+        "phrases_name": "It is only Monday."
+      },
+      {
+        "phrases_id": "11",
+        "phrases_name": "Congratulations on your achievement."
+      },
+      {
+        "phrases_id": "12",
+        "phrases_name": "I appreciate your time and effort."
+      },
+      {
+        "phrases_id": "13",
+        "phrases_name": "Welcome to our community."
+      },
+      {
+        "phrases_id": "14",
+        "phrases_name": "Please feel free to ask questions."
+      },
+      {
+        "phrases_id": "15",
+        "phrases_name": "I look forward to hearing from you."
+      },
+      {
+        "phrases_id": "16",
+        "phrases_name": "Thank you for your patience."
+      },
+      {
+        "phrases_id": "17",
+        "phrases_name": "Take care."
+      },
+      {
+        "phrases_id": "18",
+        "phrases_name": "It was a pleasure working with you."
+      },
+      {
+        "phrases_id": "19",
+        "phrases_name": "Best wishes for your future endeavours."
+      },
+      {
+        "phrases_id": "20",
+        "phrases_name": "May you find success in everything you do."
+      },
+      {
+        "phrases_id": "21",
+        "phrases_name": "I am very happy today."
+      },
+      {
+        "phrases_id": "22",
+        "phrases_name": "I feel sad."
+      },
+      {
+        "phrases_id": "23",
+        "phrases_name": "This makes me angry."
+      },
+      {
+        "phrases_id": "24",
+        "phrases_name": "I am so excited!"
+      },
+      {
+        "phrases_id": "25",
+        "phrases_name": "I am nervous."
+      },
+      {
+        "phrases_id": "26",
+        "phrases_name": "She was truly grateful."
+      },
+      {
+        "phrases_id": "27",
+        "phrases_name": "This is frustrating."
+      },
+      {
+        "phrases_id": "28",
+        "phrases_name": "I am proud of you."
+      },
+      {
+        "phrases_id": "29",
+        "phrases_name": "I am feeling anxious."
+      },
+      {
+        "phrases_id": "30",
+        "phrases_name": "I am so relieved."
+      },
+      {
+        "phrases_id": "31",
+        "phrases_name": "This is so confusing."
+      },
+      {
+        "phrases_id": "32",
+        "phrases_name": "The hotel manager is rude!"
+      },
+      {
+        "phrases_id": "33",
+        "phrases_name": "I have never seen a view like this."
+      },
+      {
+        "phrases_id": "34",
+        "phrases_name": "I am feeling disappointed."
+      },
+      {
+        "phrases_id": "35",
+        "phrases_name": "I am so bored."
+      },
+      {
+        "phrases_id": "36",
+        "phrases_name": "I love my dog."
+      },
+      {
+        "phrases_id": "37",
+        "phrases_name": "I am so overwhelmed."
+      },
+      {
+        "phrases_id": "38",
+        "phrases_name": "This is amazing!"
+      },
+      {
+        "phrases_id": "39",
+        "phrases_name": "I am sorry."
+      },
+      {
+        "phrases_id": "40",
+        "phrases_name": "It was a good win for us!"
+      },
+      {
+        "phrases_id": "41",
+        "phrases_name": "Yes, I agree."
+      },
+      {
+        "phrases_id": "42",
+        "phrases_name": "No, thank you."
+      },
+      {
+        "phrases_id": "43",
+        "phrases_name": "Maybe next time."
+      },
+      {
+        "phrases_id": "44",
+        "phrases_name": "I am not sure."
+      },
+      {
+        "phrases_id": "45",
+        "phrases_name": "I will think about it."
+      },
+      {
+        "phrases_id": "46",
+        "phrases_name": "Can you please help me?"
+      },
+      {
+        "phrases_id": "47",
+        "phrases_name": "I am sorry."
+      },
+      {
+        "phrases_id": "48",
+        "phrases_name": "It was my pleasure."
+      },
+      {
+        "phrases_id": "49",
+        "phrases_name": "I need to leave now."
+      },
+      {
+        "phrases_id": "50",
+        "phrases_name": "I will be right back."
+      },
+      {
+        "phrases_id": "51",
+        "phrases_name": "Please wait for me."
+      },
+      {
+        "phrases_id": "52",
+        "phrases_name": "I am looking for this item."
+      },
+      {
+        "phrases_id": "53",
+        "phrases_name": "Where were you?"
+      },
+      {
+        "phrases_id": "54",
+        "phrases_name": "I understand your concern."
+      },
+      {
+        "phrases_id": "55",
+        "phrases_name": "Let me check."
+      },
+      {
+        "phrases_id": "56",
+        "phrases_name": "Is there anything else?"
+      },
+      {
+        "phrases_id": "57",
+        "phrases_name": "I am ready to go."
+      },
+      {
+        "phrases_id": "58",
+        "phrases_name": "Can we get the bill?"
+      },
+      {
+        "phrases_id": "59",
+        "phrases_name": "I would like to pay now."
+      },
+      {
+        "phrases_id": "60",
+        "phrases_name": "It is about time."
+      },
+      {
+        "phrases_id": "61",
+        "phrases_name": "People who value themselves are life's winners."
+      },
+      {
+        "phrases_id": "62",
+        "phrases_name": "Grandparents are so loving."
+      },
+      {
+        "phrases_id": "63",
+        "phrases_name": "One validated license is good enough."
+      },
+      {
+        "phrases_id": "64",
+        "phrases_name": "He asked you for a loan."
+      },
+      {
+        "phrases_id": "65",
+        "phrases_name": "He took me out one day."
+      },
+      {
+        "phrases_id": "66",
+        "phrases_name": "I can study early in the morning."
+      },
+      {
+        "phrases_id": "67",
+        "phrases_name": "It provides funds to clear slums and help colleges build dormitories."
+      },
+      {
+        "phrases_id": "68",
+        "phrases_name": "I can read a book in a week."
+      },
+      {
+        "phrases_id": "69",
+        "phrases_name": "I feel I can play this weekend."
+      },
+      {
+        "phrases_id": "70",
+        "phrases_name": "Help celebrate your brother's success."
+      },
+      {
+        "phrases_id": "71",
+        "phrases_name": "Night after night, they received annoying phone calls."
+      },
+      {
+        "phrases_id": "72",
+        "phrases_name": "She wore white pants and a blue shirt."
+      },
+      {
+        "phrases_id": "73",
+        "phrases_name": "The museum hires musicians every evening."
+      },
+      {
+        "phrases_id": "74",
+        "phrases_name": "Before Thursday's exam, review every formula."
+      },
+      {
+        "phrases_id": "75",
+        "phrases_name": "Usually we go together."
+      },
+      {
+        "phrases_id": "76",
+        "phrases_name": "We selected places where families will be welcome."
+      },
+      {
+        "phrases_id": "77",
+        "phrases_name": "The prospect of cutting back spending is an unpleasant one for any governor."
+      },
+      {
+        "phrases_id": "78",
+        "phrases_name": "The quick brown fox jumps over the lazy dog."
+      },
+      {
+        "phrases_id": "79",
+        "phrases_name": "She had your dark suit in greasy wash water all year."
+      },
+      {
+        "phrases_id": "80",
+        "phrases_name": "Don't ask me to carry an oily rag like that."
+      }
+    ]
+  },
+  {
+    "id": "set2",
+    "name": "Session 2",
+    "phrases": [
+      {
+        "phrases_id": "1",
+        "phrases_name": "My mother dropped me to school fifteen minutes late yesterday."
+      },
+      {
+        "phrases_id": "2",
+        "phrases_name": "She wore white flowers in her hair."
+      },
+      {
+        "phrases_id": "3",
+        "phrases_name": "Our dog hates to have bath."
+      },
+      {
+        "phrases_id": "4",
+        "phrases_name": "He hurt his finger when he was hammering the nail."
+      },
+      {
+        "phrases_id": "5",
+        "phrases_name": "I screamed loudly when the window jammed my fingers."
+      },
+      {
+        "phrases_id": "6",
+        "phrases_name": "I polish my shoes every Sunday."
+      },
+      {
+        "phrases_id": "7",
+        "phrases_name": "The postman knocked on the door to hand over the parcel."
+      },
+      {
+        "phrases_id": "8",
+        "phrases_name": "One should drink at least two litres of water everyday."
+      },
+      {
+        "phrases_id": "9",
+        "phrases_name": "I found a five hundred rupees near the bench."
+      },
+      {
+        "phrases_id": "10",
+        "phrases_name": "The cake look so yummy, I could not resist to take a bite."
+      },
+      {
+        "phrases_id": "11",
+        "phrases_name": "The glue on the stamp had dried."
+      },
+      {
+        "phrases_id": "12",
+        "phrases_name": "The doctor suggested to gargle with warm water."
+      },
+      {
+        "phrases_id": "13",
+        "phrases_name": "The temple was built of local stones."
+      },
+      {
+        "phrases_id": "14",
+        "phrases_name": "The show was full, so we came back home."
+      },
+      {
+        "phrases_id": "15",
+        "phrases_name": "I took the taxi as bus drivers were on strike."
+      },
+      {
+        "phrases_id": "16",
+        "phrases_name": "The footpath were slippery."
+      },
+      {
+        "phrases_id": "17",
+        "phrases_name": "The biryani was spicy."
+      },
+      {
+        "phrases_id": "18",
+        "phrases_name": "The teacher was happy."
+      },
+      {
+        "phrases_id": "19",
+        "phrases_name": "I went to the doctor\u2019s clinic; there was a long queue."
+      },
+      {
+        "phrases_id": "20",
+        "phrases_name": "The gift came wrapped in silver paper and red ribbon."
+      }
+    ]
+  },
+  {
+    "id": "set3",
+    "name": "Session 3",
+    "phrases": [
+      {
+        "phrases_id": "1",
+        "phrases_name": "We played cards all night and slept at 3am."
+      },
+      {
+        "phrases_id": "2",
+        "phrases_name": "We went for a hike in the forest."
+      },
+      {
+        "phrases_id": "3",
+        "phrases_name": "We are planning to get chocolate cake for his birthday."
+      },
+      {
+        "phrases_id": "4",
+        "phrases_name": "My mother always packs a fruit with my lunch box."
+      },
+      {
+        "phrases_id": "5",
+        "phrases_name": "The kids stayed indoors as it was raining all day."
+      },
+      {
+        "phrases_id": "6",
+        "phrases_name": "All parents were called for the meeting."
+      },
+      {
+        "phrases_id": "7",
+        "phrases_name": "I love banana milkshake with ice cream."
+      },
+      {
+        "phrases_id": "8",
+        "phrases_name": "I prefer writing with pencil."
+      },
+      {
+        "phrases_id": "9",
+        "phrases_name": "She changes her hair style every month."
+      },
+      {
+        "phrases_id": "10",
+        "phrases_name": "My dog starts wagging his tail when he sees me."
+      },
+      {
+        "phrases_id": "11",
+        "phrases_name": "I wish Mondays are holidays too."
+      },
+      {
+        "phrases_id": "12",
+        "phrases_name": "It\u2019s been cloudy all day."
+      },
+      {
+        "phrases_id": "13",
+        "phrases_name": "The train from Delhi is running late."
+      },
+      {
+        "phrases_id": "14",
+        "phrases_name": "The drive to hill station is scenic through the ghats."
+      },
+      {
+        "phrases_id": "15",
+        "phrases_name": "The game was very one-sided; it was no fun."
+      },
+      {
+        "phrases_id": "16",
+        "phrases_name": "You can trust on Sheela; she is never late."
+      },
+      {
+        "phrases_id": "17",
+        "phrases_name": "The tyre burst and the car went out of control."
+      },
+      {
+        "phrases_id": "18",
+        "phrases_name": "It is better to visit the doctor when you have fever."
+      },
+      {
+        "phrases_id": "19",
+        "phrases_name": "My mother always said - A stitch in time saves nine."
+      },
+      {
+        "phrases_id": "20",
+        "phrases_name": "Better we leave early, the traffic gets worse after eight."
+      }
+    ]
+  },
+  {
+    "id": "set4",
+    "name": "Session 4",
+    "phrases": [
+      {
+        "phrases_id": "1",
+        "phrases_name": "A cup of hot tea would be nice to have."
+      },
+      {
+        "phrases_id": "2",
+        "phrases_name": "The blue curtains look good against the white walls."
+      },
+      {
+        "phrases_id": "3",
+        "phrases_name": "Newspaper is full of bad news."
+      },
+      {
+        "phrases_id": "4",
+        "phrases_name": "The results are tomorrow."
+      },
+      {
+        "phrases_id": "5",
+        "phrases_name": "If you go straight for two kilometres, you will find the hotel."
+      },
+      {
+        "phrases_id": "6",
+        "phrases_name": "The cushions are soft."
+      },
+      {
+        "phrases_id": "7",
+        "phrases_name": "When will the bus for airport arrive."
+      },
+      {
+        "phrases_id": "8",
+        "phrases_name": "Tomorrow being holiday, the traffic will be light."
+      },
+      {
+        "phrases_id": "9",
+        "phrases_name": "The yellow dress stands out in the crowd."
+      },
+      {
+        "phrases_id": "10",
+        "phrases_name": "What time does the game start?"
+      },
+      {
+        "phrases_id": "11",
+        "phrases_name": "We can\u2019t be late; the gates will close at six pm."
+      },
+      {
+        "phrases_id": "12",
+        "phrases_name": "There are too many mistakes in the document."
+      },
+      {
+        "phrases_id": "13",
+        "phrases_name": "Time will tell if I am right or wrong."
+      },
+      {
+        "phrases_id": "14",
+        "phrases_name": "It is better to sleep early; we have an early flight to catch tomorrow."
+      },
+      {
+        "phrases_id": "15",
+        "phrases_name": "Eating raw vegetables is good for health."
+      },
+      {
+        "phrases_id": "16",
+        "phrases_name": "Yoga helps me to sleep better."
+      },
+      {
+        "phrases_id": "17",
+        "phrases_name": "The exam paper was too easy."
+      },
+      {
+        "phrases_id": "18",
+        "phrases_name": "My alarm did not ring, hence I got late."
+      },
+      {
+        "phrases_id": "19",
+        "phrases_name": "The electric bill is high for this month."
+      },
+      {
+        "phrases_id": "20",
+        "phrases_name": "Let\u2019s do it right the first time."
+      }
+    ]
+  },
+  {
+    "id": "set5",
+    "name": "Session 5",
+    "phrases": [
+      {
+        "phrases_id": "1",
+        "phrases_name": "Looks like I stepped on something, my shoes are smelling."
+      },
+      {
+        "phrases_id": "2",
+        "phrases_name": "The view from the top mountain is beautiful."
+      },
+      {
+        "phrases_id": "3",
+        "phrases_name": "In winter, the sun sets early, the day feels short."
+      },
+      {
+        "phrases_id": "4",
+        "phrases_name": "Which is the shortest route to the post office."
+      },
+      {
+        "phrases_id": "5",
+        "phrases_name": "The bottle fell and there were glass pieces all over the floor."
+      },
+      {
+        "phrases_id": "6",
+        "phrases_name": "The right front tyre seems to be flat."
+      },
+      {
+        "phrases_id": "7",
+        "phrases_name": "The vegetables are fresh at the market."
+      },
+      {
+        "phrases_id": "8",
+        "phrases_name": "Turn on the fan, it is getting warm."
+      },
+      {
+        "phrases_id": "9",
+        "phrases_name": "Swimming against the tide is so difficult."
+      },
+      {
+        "phrases_id": "10",
+        "phrases_name": "We were lucky to get the last four tickets."
+      },
+      {
+        "phrases_id": "11",
+        "phrases_name": "The movie was scary, I did not enjoy it."
+      },
+      {
+        "phrases_id": "12",
+        "phrases_name": "This year, my birthday is on Saturday."
+      },
+      {
+        "phrases_id": "13",
+        "phrases_name": "One cannot think of life without computers."
+      },
+      {
+        "phrases_id": "14",
+        "phrases_name": "Which subject do you like the most."
+      },
+      {
+        "phrases_id": "15",
+        "phrases_name": "When in doubt, it is better to ask for directions."
+      },
+      {
+        "phrases_id": "16",
+        "phrases_name": "It is so wonderful to hear that all is going well."
+      },
+      {
+        "phrases_id": "17",
+        "phrases_name": "I love maths, but struggle with chemistry."
+      },
+      {
+        "phrases_id": "18",
+        "phrases_name": "Well planned is half done."
+      },
+      {
+        "phrases_id": "19",
+        "phrases_name": "The book was so good, I could not put it down."
+      },
+      {
+        "phrases_id": "20",
+        "phrases_name": "It is wonderful to have completed the course."
+      }
+    ]
+  }
+]
