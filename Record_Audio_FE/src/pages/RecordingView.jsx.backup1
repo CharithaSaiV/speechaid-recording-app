@@ -1,0 +1,695 @@
+// components/RecordingView.jsx
+import {
+  Box,
+  Typography,
+  IconButton,
+  Paper,
+  Stack,
+  Button,
+  CircularProgress,
+  LinearProgress,
+  Chip,
+  Alert,
+  Fade,
+  Tooltip,
+} from "@mui/material";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Mic,
+  Square,
+  Volume2,
+  CheckCircle,
+  AlertCircle,
+  Play,
+  Pause,
+  RotateCcw,
+} from "lucide-react";
+
+import { useEffect, useRef, useState, useCallback } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+
+import Header from "../components/Header";
+import useFetch from "../hooks/usefetch";
+import RecordingImg from "../assets/Recording.png";
+
+const RecordingView = ({ setSelectedSet, slpId, selectedPatient }) => {
+  const location = useLocation();
+  const selectedSet = location.state?.selectedSet;
+  const completedPhraseIds = location.state?.completedPhraseIds || [];
+
+  const [localCompletedIds, setLocalCompletedIds] = useState(
+    new Set(completedPhraseIds)
+  );
+
+  const [audioBlob, setAudioBlob] = useState(null);
+  const [audioUrl, setAudioUrl] = useState(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [recordingTime, setRecordingTime] = useState(0);
+  const [audioPlayBackLoading, setAudioPlayBackLoading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const mediaRecorderRef = useRef(null);
+  const recordedChunksRef = useRef([]);
+  const audioRef = useRef(null);
+  const timerRef = useRef(null);
+  const prevSetId = useRef(null);
+
+  // Recording timer
+  useEffect(() => {
+    if (isRecording && !isPaused) {
+      timerRef.current = setInterval(() => {
+        setRecordingTime(prev => prev + 1);
+      }, 1000);
+    } else if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+    return () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [isRecording, isPaused]);
+
+  const startIndex = location.state?.startIndex ?? 0;
+  const [currentIndex, setCurrentIndex] = useState(startIndex);
+
+  const { id: patientId } = useParams();
+  const navigate = useNavigate();
+
+  const { fetchData, loading, data } = useFetch();
+  const { fetchData: UploadAudio, loading: AudioLoading } = useFetch();
+  const { fetchData: AudioPlayBack } = useFetch();
+
+  // Fetch phrases
+  useEffect(() => {
+    if (!selectedSet?.set_id) return;
+    if (prevSetId.current === selectedSet.set_id) return;
+
+    prevSetId.current = selectedSet.set_id;
+
+    fetchData({
+      endpoint: "get_phrases",
+      body: { set_id: selectedSet.set_id },
+    });
+  }, [selectedSet]);
+
+  // Fetch playback audio for current phrase
+  useEffect(() => {
+    const phraseId = data?.phrases?.[currentIndex]?.phrases_id;
+    const setId = selectedSet?.set_id;
+
+    if (!phraseId || !setId) {
+      setAudioUrl(null);
+      return;
+    }
+
+    setAudioPlayBackLoading(true);
+
+    AudioPlayBack({
+      endpoint: "get_audio_playback_url",
+      body: {
+        slp_id: slpId,
+        patient_id: patientId,
+        set_id: setId,
+        phrase_id: phraseId,
+      },
+    })
+      .then((res) => {
+        if (res?.url) {
+          return fetch(res.url)
+            .then((r) => r.blob())
+            .then((blob) => setAudioUrl(blob));
+        }
+        setAudioUrl(null);
+      })
+      .catch(() => setAudioUrl(null))
+      .finally(() => setAudioPlayBackLoading(false));
+  }, [currentIndex, selectedSet, data]);
+
+  // Cleanup mic on page unload
+  useEffect(() => {
+    return () => {
+      if (mediaRecorderRef.current?.stream) {
+        mediaRecorderRef.current.stream
+          .getTracks()
+          .forEach((track) => track.stop());
+      }
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, []);
+
+  // Recording handlers
+  const startRecording = useCallback(async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ 
+        audio: { 
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        } 
+      });
+
+      recordedChunksRef.current = [];
+      const mediaRecorder = new MediaRecorder(stream, {
+        mimeType: 'audio/webm;codecs=opus'
+      });
+
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size > 0) recordedChunksRef.current.push(event.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunksRef.current, { type: "audio/webm" });
+        setAudioBlob(blob);
+        setRecordingTime(0);
+      };
+
+      mediaRecorderRef.current = mediaRecorder;
+      mediaRecorder.start();
+      setIsRecording(true);
+      setIsPaused(false);
+      setUploadProgress(0);
+      setShowSuccess(false);
+    } catch (error) {
+      console.error('Error accessing microphone:', error);
+    }
+  }, []);
+
+  const stopRecording = useCallback(() => {
+    if (mediaRecorderRef.current?.state !== "inactive") {
+      mediaRecorderRef.current.stop();
+    }
+    setIsRecording(false);
+    setIsPaused(false);
+  }, []);
+
+  const pauseRecording = useCallback(() => {
+    if (mediaRecorderRef.current?.state === "recording") {
+      mediaRecorderRef.current.pause();
+      setIsPaused(true);
+    }
+  }, []);
+
+  const resumeRecording = useCallback(() => {
+    if (mediaRecorderRef.current?.state === "paused") {
+      mediaRecorderRef.current.resume();
+      setIsPaused(false);
+    }
+  }, []);
+
+  const saveRecordedPhrase = useCallback((slpId, patientId, setId, phraseId) => {
+    const key = "recordedPhrases";
+    const recorded = JSON.parse(localStorage.getItem(key) || "{}");
+
+    recorded[slpId] = recorded[slpId] || {};
+    recorded[slpId][patientId] = recorded[slpId][patientId] || {};
+    recorded[slpId][patientId][setId] =
+      recorded[slpId][patientId][setId] || [];
+
+    if (!recorded[slpId][patientId][setId].includes(phraseId)) {
+      recorded[slpId][patientId][setId].push(String(currentIndex + 1));
+      setLocalCompletedIds(
+        (prev) => new Set(prev).add(String(currentIndex + 1))
+      );
+    }
+
+    localStorage.setItem(key, JSON.stringify(recorded));
+  }, [currentIndex]);
+
+  const AudioUpload = useCallback(() => {
+    if (!audioBlob) return;
+
+    setUploadProgress(10);
+    
+    const formData = new FormData();
+    formData.append("file", audioBlob);
+    formData.append("slp_id", slpId);
+    formData.append("patient_id", patientId);
+    formData.append("set_id", selectedSet?.set_id);
+    formData.append("phrase_id", data?.phrases[currentIndex]?.phrases_id);
+
+    UploadAudio({
+      endpoint: "audio_upload",
+      body: formData,
+    }).then((res) => {
+      setUploadProgress(50);
+      if (res?.success) {
+        setUploadProgress(100);
+        setTimeout(() => {
+          saveRecordedPhrase(
+            slpId,
+            patientId,
+            selectedSet.set_id,
+            data?.phrases[currentIndex]?.phrases_id
+          );
+          goToNextPhrase();
+          setAudioBlob(null);
+          setShowSuccess(true);
+          setTimeout(() => setShowSuccess(false), 3000);
+        }, 500);
+      }
+    }).catch(() => {
+      setUploadProgress(0);
+    });
+  }, [audioBlob, selectedSet, data, currentIndex, slpId, patientId]);
+
+  const saveRecording = useCallback(() => {
+    if (audioBlob) {
+      AudioUpload();
+    } else {
+      goToNextPhrase();
+    }
+  }, [audioBlob, AudioUpload]);
+
+  const goToNextPhrase = useCallback(() => {
+    if (currentIndex >= selectedSet.total_phrases - 1) {
+      navigate(`/home/${patientId}`);
+      setSelectedSet(null);
+    } else {
+      setCurrentIndex((prev) => prev + 1);
+      setAudioBlob(null);
+      setRecordingTime(0);
+      setIsPaused(false);
+    }
+  }, [currentIndex, selectedSet]);
+
+  const goToPreviousPhrase = useCallback(() => {
+    if (currentIndex > 0) {
+      setCurrentIndex((prev) => prev - 1);
+      setAudioBlob(null);
+      setRecordingTime(0);
+      setIsPaused(false);
+    }
+  }, [currentIndex]);
+
+  const exitToHome = useCallback(() => {
+    navigate(`/home/${patientId}`);
+    setSelectedSet(null);
+  }, [navigate, patientId]);
+
+  // Format recording time
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const progressPercentage = selectedSet ? ((currentIndex + 1) / selectedSet.total_phrases) * 100 : 0;
+
+  return (
+    <Box
+      minHeight="100vh"
+      bgcolor="#f8fafc"
+      sx={{ 
+        backgroundImage: `linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%)`,
+        backgroundSize: 'cover'
+      }}
+    >
+      <Header data={{ ...selectedSet, ...selectedPatient }} isPatinet={true} />
+
+      <Box
+        px={3}
+        py={2}
+      >
+        {/* Progress Overview */}
+        <Paper 
+          elevation={3} 
+          sx={{ 
+            p: 3, 
+            mb: 3, 
+            background: 'rgba(255, 255, 255, 0.95)',
+            backdropFilter: 'blur(10px)',
+            border: '1px solid rgba(59, 130, 246, 0.1)',
+            borderRadius: 2
+          }}
+        >
+          <Stack direction="row" alignItems="center" justifyContent="space-between" mb={2}>
+            <Stack direction="row" alignItems="center" spacing={2}>
+              <Typography variant="h6" color="primary">
+                {data?.name || 'Loading...'}
+              </Typography>
+              <Chip 
+                label={`${currentIndex + 1}/${selectedSet?.total_phrases || 0}`}
+                color="primary" 
+                variant="outlined" 
+                size="small"
+              />
+            </Stack>
+            
+            <LinearProgress
+              variant="determinate"
+              value={progressPercentage}
+              sx={{ 
+                height: 8, 
+                borderRadius: 4, 
+                flex: 1,
+                minWidth: 200,
+                '& .MuiLinearProgress-bar': {
+                  borderRadius: 4,
+                }
+              }}
+            />
+            
+            <Typography variant="body2" color="text.secondary" sx={{ minWidth: 60, textAlign: 'right' }}>
+              {Math.round(progressPercentage)}%
+            </Typography>
+          </Stack>
+        </Paper>
+
+        {loading && (
+          <Box display="flex" justifyContent="center" alignItems="center" py={4}>
+            <CircularProgress />
+          </Box>
+        )}
+
+        {data && !loading && (
+          <Stack spacing={3}>
+            {/* Current Phrase Card */}
+            <Paper 
+              elevation={4}
+              sx={{ 
+                p: 3, 
+                mb: 3,
+                background: 'rgba(255, 255, 255, 0.98)',
+                borderRadius: 3,
+                border: '2px solid #e5e7eb',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              <Stack spacing={3}>
+                {/* Phrase Header */}
+                <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
+                  <Typography variant="h6" color="primary">
+                    Phrase {currentIndex + 1}
+                  </Typography>
+                  <Stack direction="row" alignItems="center" spacing={1}>
+                    {localCompletedIds.has(String(currentIndex + 1)) ? (
+                      <CheckCircle size={20} color="#10b981" />
+                    ) : (
+                      <AlertCircle size={20} color="#f59e0b" />
+                    )}
+                    <Typography variant="body2" color="text.secondary">
+                      {localCompletedIds.has(String(currentIndex + 1)) ? 'Completed' : 'Not Recorded'}
+                    </Typography>
+                  </Stack>
+                </Box>
+
+                {/* Phrase Text */}
+                <Box 
+                  sx={{ 
+                    p: 3,
+                    bgcolor: '#f8fafc',
+                    borderRadius: 2,
+                    border: '1px solid #e5e7eb',
+                    minHeight: 80
+                  }}
+                >
+                  <Typography 
+                    variant="body1" 
+                    textAlign="center"
+                    sx={{ 
+                      fontWeight: 500,
+                      lineHeight: 1.6,
+                      color: '#1f2937'
+                    }}
+                  >
+                    {data?.phrases[currentIndex]?.phrases_name}
+                  </Typography>
+                </Box>
+
+                {/* Audio Controls */}
+                <Box display="flex" justifyContent="center" py={2}>
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <Volume2 size={18} color="#6b7280" />
+                    <Typography variant="body2" color="text.secondary">
+                      Read this phrase clearly
+                    </Typography>
+                  </Stack>
+                </Box>
+              </Stack>
+
+              {/* Recording Status */}
+              <Box sx={{ mt: 2 }}>
+                {isRecording ? (
+                  <Alert severity="info" sx={{ mb: 2 }}>
+                    <Stack direction="row" alignItems="center" spacing={2}>
+                      <Square size={20} color="#ef4444" />
+                      <Box>
+                        <Typography variant="body2">
+                          Recording... {formatTime(recordingTime)}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary">
+                          {isPaused ? 'Paused' : 'Speak clearly into microphone'}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Alert>
+                ) : (audioBlob || audioUrl) ? (
+                  <Alert severity="success" sx={{ mb: 2 }}>
+                    <Stack direction="row" alignItems="center" spacing={2}>
+                      <CheckCircle size={20} color="#10b981" />
+                      <Typography variant="body2">
+                        {audioBlob ? 'Recording complete! Ready to save.' : 'Audio loaded from previous recording.'}
+                      </Typography>
+                    </Stack>
+                  </Alert>
+                ) : audioPlayBackLoading ? (
+                  <Alert severity="warning" sx={{ mb: 2 }}>
+                    <Stack direction="row" alignItems="center" spacing={2}>
+                      <CircularProgress size={20} />
+                      <Typography variant="body2">
+                        Loading audio...
+                      </Typography>
+                    </Stack>
+                  </Alert>
+                ) : (
+                  <Alert severity="error" sx={{ mb: 2 }}>
+                    <Stack direction="row" alignItems="center" spacing={2}>
+                      <AlertCircle size={20} color="#f59e0b" />
+                      <Typography variant="body2">
+                        No recording available
+                      </Typography>
+                    </Stack>
+                  </Alert>
+                )}
+              </Box>
+
+              {/* Action Buttons */}
+              <Stack direction="row" spacing={2} justifyContent="center">
+                {!isRecording && !audioBlob && !audioUrl && (
+                  <Tooltip title="Start Recording">
+                    <Button
+                      variant="contained"
+                      color="primary"
+                      startIcon={<Mic size={20} />}
+                      onClick={startRecording}
+                      sx={{ 
+                        minWidth: 140,
+                        height: 48,
+                        borderRadius: 2,
+                        textTransform: 'none',
+                        fontWeight: 600
+                      }}
+                    >
+                      Start Recording
+                    </Button>
+                  </Tooltip>
+                )}
+
+                {isRecording && !isPaused && (
+                  <Tooltip title="Pause Recording">
+                    <Button
+                      variant="outlined"
+                      color="warning"
+                      startIcon={<Pause size={20} />}
+                      onClick={pauseRecording}
+                      sx={{ 
+                        minWidth: 120,
+                        height: 48,
+                        borderRadius: 2
+                      }}
+                    >
+                      Pause
+                    </Button>
+                  </Tooltip>
+                )}
+
+                {isRecording && isPaused && (
+                  <Tooltip title="Resume Recording">
+                    <Button
+                      variant="outlined"
+                      color="success"
+                      startIcon={<Play size={20} />}
+                      onClick={resumeRecording}
+                      sx={{ 
+                        minWidth: 120,
+                        height: 48,
+                        borderRadius: 2
+                      }}
+                    >
+                      Resume
+                    </Button>
+                  </Tooltip>
+                )}
+
+                {isRecording && (
+                  <Tooltip title="Stop Recording">
+                    <Button
+                      variant="contained"
+                      color="error"
+                      startIcon={<Square size={20} />}
+                      onClick={stopRecording}
+                      sx={{ 
+                        minWidth: 120,
+                        height: 48,
+                        borderRadius: 2
+                      }}
+                    >
+                      Stop
+                    </Button>
+                  </Tooltip>
+                )}
+
+                {(audioBlob || audioUrl) && !isRecording && (
+                  <Stack direction="row" spacing={2}>
+                    <Tooltip title="Re-record this phrase">
+                      <Button
+                        variant="outlined"
+                        color="warning"
+                        startIcon={<RotateCcw size={20} />}
+                        onClick={() => {
+                          setAudioBlob(null);
+                          setAudioUrl(null);
+                          setRecordingTime(0);
+                          setIsPaused(false);
+                        }}
+                        sx={{ 
+                          minWidth: 120,
+                          height: 48,
+                          borderRadius: 2
+                        }}
+                      >
+                        Re-record
+                      </Button>
+                    </Tooltip>
+                    
+                    <Tooltip title={audioBlob ? "Save and Continue" : "Skip and Continue"}>
+                      <Button
+                        variant="contained"
+                        color="success"
+                        endIcon={<ArrowRight size={20} />}
+                        onClick={saveRecording}
+                        disabled={uploadProgress > 0}
+                        sx={{ 
+                          minWidth: 160,
+                          height: 48,
+                          borderRadius: 2,
+                          position: 'relative'
+                        }}
+                      >
+                        {uploadProgress > 0 && (
+                          <CircularProgress
+                            size={24}
+                            sx={{
+                              position: 'absolute',
+                              color: 'primary'
+                            }}
+                          />
+                        )}
+                        {audioBlob ? 'Save & Continue' : 'Skip'}
+                      </Button>
+                    </Tooltip>
+                  </Stack>
+                )}
+
+                {audioUrl && !isRecording && (
+                  <Box sx={{ mt: 2, textAlign: 'center' }}>
+                    <Typography variant="body2" color="success.main" sx={{ mb: 1 }}>
+                      ✓ Recording saved successfully!
+                    </Typography>
+                    <audio
+                      ref={audioRef}
+                      controls
+                      preload="metadata"
+                      style={{ width: '100%', maxWidth: '400px' }}
+                    >
+                      <source src={URL.createObjectURL(audioUrl)} type="audio/webm" />
+                      Your browser does not support the audio element.
+                    </audio>
+                  </Box>
+                )}
+              </Stack>
+            </Paper>
+
+            {/* Navigation */}
+            <Box display="flex" justifyContent="space-between" alignItems="center" py={2}>
+              <Button
+                onClick={goToPreviousPhrase}
+                disabled={currentIndex === 0}
+                startIcon={<ArrowLeft />}
+                sx={{ 
+                  minWidth: 120,
+                  height: 48
+                }}
+              >
+                Previous
+              </Button>
+
+              <Button
+                onClick={exitToHome}
+                variant="outlined"
+                sx={{ 
+                  minWidth: 120,
+                  height: 48
+                }}
+              >
+                Exit
+              </Button>
+
+              <Button 
+                onClick={saveRecording}
+                endIcon={<ArrowRight />}
+                disabled={!audioBlob && currentIndex === selectedSet.total_phrases - 1}
+                sx={{ 
+                  minWidth: 140,
+                  height: 48,
+                  fontWeight: 600
+                }}
+              >
+                {currentIndex === selectedSet.total_phrases - 1 ? 'Finish' : 'Next'}
+              </Button>
+            </Box>
+
+            {/* Success Message */}
+            <Fade in={showSuccess}>
+              <Alert 
+                severity="success" 
+                sx={{ 
+                  position: 'fixed',
+                  top: 20,
+                  right: 20,
+                  zIndex: 1000,
+                  minWidth: 300
+                }}
+              >
+                <Typography variant="body2">
+                  ✓ Phrase saved successfully!
+                </Typography>
+              </Alert>
+            </Fade>
+          </Stack>
+        )}
+      </Box>
+    </Box>
+  );
+};
+
+export default RecordingView;
